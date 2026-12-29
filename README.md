@@ -196,18 +196,20 @@ curl -sS http://localhost:8000/api/projects \
   }'
 ```
 
-Poll the returned `status_url` until `status` is `succeeded` or `failed`, or subscribe to the live stream:
+Poll the returned `status_url` until `status` is `succeeded` or `failed`. To watch the live stream, run this in Bash and enter the `project_id` from the creation response.
 
 ```bash
-curl -N http://localhost:8000/api/projects/<project_id>/events
+read -r -p 'Project ID: ' PROJECT_ID &&
+  curl -N "http://localhost:8000/api/projects/${PROJECT_ID:?Enter a project ID}/events"
 ```
 
-The stream sends `status` events (stage, progress, message) and `agent_event` events (tool calls, tool outputs, agent messages, reasoning summaries) as the run progresses.
+The stream sends `status` events (stage, progress, message) and `agent_event` events (tool calls, tool outputs, agent messages, reasoning summaries) as the run progresses. Press Ctrl+C to close the stream.
 
-Send a follow-up message to the agent for an existing project:
+To send a follow-up message for an existing project, enter the same `project_id` when prompted.
 
 ```bash
-curl -sS http://localhost:8000/api/projects/<project_id>/messages \
+read -r -p 'Project ID: ' PROJECT_ID &&
+  curl -sS "http://localhost:8000/api/projects/${PROJECT_ID:?Enter a project ID}/messages" \
   -H 'content-type: application/json' \
   -d '{
     "message": "Scene 2 feels flat. Make the lighting more dramatic and restitch."
