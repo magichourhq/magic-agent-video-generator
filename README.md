@@ -143,16 +143,8 @@ OPENROUTER_APP_NAME=Magic Agent
 
 OpenRouter runs use the SDK's Chat Completions-compatible provider with a flat first-render/edit tool surface. The default OpenAI runtime keeps the Responses API namespace/deferred-tool setup.
 
-Required local commands:
-
-```bash
-node   # 20.5+ (or 18.18+)
-npm
-ffmpeg
-ffprobe
-curl
-yt-dlp # only for the YouTube clips workflow
-```
+Use Node.js 22.12 or later in the 22.x series, or Node.js 24 or later, with npm.
+Install FFmpeg, ffprobe and cURL. Install yt-dlp only if you use the YouTube clips workflow.
 
 ## Run
 
@@ -171,9 +163,18 @@ URLs:
 
 ## Verify
 
+From the repository root, install dependencies from both lockfiles.
+
 ```bash
-cd server && npm test && npm run typecheck
-cd frontend && npm run build
+npm --prefix server ci && npm --prefix frontend ci
+```
+
+Run the server tests and type check, then build the frontend.
+
+```bash
+npm --prefix server test &&
+  npm --prefix server run typecheck &&
+  npm --prefix frontend run build
 ```
 
 ## API
