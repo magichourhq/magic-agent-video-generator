@@ -90,20 +90,23 @@ outputs/<project_id>/final.mp4
 Copy `.env.example` to a project-local `.env`, or provide credentials in the browser settings drawer. Process environment variables override project-local values. Request settings submitted by the browser override provider/model defaults for that project.
 The browser settings drawer can also provide OpenAI, OpenRouter, Magic Hour, Fish Audio, Hume, and ElevenLabs keys per run. Request-supplied keys are kept transient and are not written into project state.
 
-Required values:
+For the default OpenRouter and ElevenLabs setup in `.env.example`, fill these
+three values in `.env`:
 
-```bash
-OPENAI_API_KEY=
+```dotenv
+OPENROUTER_API_KEY=
 MAGIC_HOUR_API_KEY=
-HUME_API_KEY=            # required by default; Hume is the default AUDIO_PROVIDER
-FISH_AUDIO_API_KEY=      # required only when AUDIO_PROVIDER=fish
-FISH_AUDIO_REFERENCE_ID= # required only when AUDIO_PROVIDER=fish
-ELEVENLABS_API_KEY=      # required only when AUDIO_PROVIDER=elevenlabs
+ELEVENLABS_API_KEY=
 ```
 
-Useful defaults:
+If you choose a different provider, use the matching settings in
+[the credential guide](HANDOFF.md#credential-contract). OpenAI needs
+`OPENAI_API_KEY`, Hume needs `HUME_API_KEY`, and Fish Audio needs both
+`FISH_AUDIO_API_KEY` and `FISH_AUDIO_REFERENCE_ID`.
 
-```bash
+Useful defaults for `.env`:
+
+```dotenv
 AGENT_MODEL_PROVIDER=openrouter
 OPENROUTER_MODEL=deepseek/deepseek-v4-pro
 OPENROUTER_MAX_TOKENS=12000
@@ -130,9 +133,9 @@ ELEVENLABS_VOICE_NAME=brielle - podcast girl
 
 ElevenLabs voice-name lookup uses the account voice list. If the API key lacks `voices_read`, paste the exact `ELEVENLABS_VOICE_ID` in the UI or environment.
 
-Optional OpenRouter runtime:
+Optional OpenRouter overrides for `.env`:
 
-```bash
+```dotenv
 AGENT_MODEL_PROVIDER=openrouter
 OPENROUTER_API_KEY=
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
@@ -141,7 +144,7 @@ OPENROUTER_SITE_URL=http://localhost:3000
 OPENROUTER_APP_NAME=Magic Agent
 ```
 
-OpenRouter runs use the SDK's Chat Completions-compatible provider with a flat first-render/edit tool surface. The default OpenAI runtime keeps the Responses API namespace/deferred-tool setup.
+OpenRouter runs use the SDK's Chat Completions-compatible provider with a flat first-render/edit tool surface. When selected, the OpenAI runtime keeps the Responses API namespace/deferred-tool setup.
 
 Use Node.js 22.12 or later in the 22.x series, or Node.js 24 or later, with npm.
 Install FFmpeg, ffprobe and cURL. Install yt-dlp only if you use the YouTube clips workflow.
